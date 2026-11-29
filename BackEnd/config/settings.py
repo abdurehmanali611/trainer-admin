@@ -107,6 +107,11 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # Django/session auth on every DRF view.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (),
+    # django.contrib.auth is intentionally not installed (see INSTALLED_APPS), and
+    # DRF's default AnonymousUser lives in django.contrib.auth.models — importing
+    # it raised RuntimeError (500) on every unauthenticated request, login included.
+    "UNAUTHENTICATED_USER": None,
+    "UNAUTHENTICATED_TOKEN": None,
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.AllowAny",),
     "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
     "EXCEPTION_HANDLER": "config.exceptions.envelope_exception_handler",

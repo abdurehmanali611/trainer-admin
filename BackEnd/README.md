@@ -9,7 +9,7 @@ Apex (platform admin) API for Trainer OS.
 - **This service:** `admin_api` app with **unmanaged** models mapped to
   `accounts_trainer`, `platform_billing_*`, `fitness_*`.
 - Volosync apps (`tenants`, `approvals`, `inventory`, `sales`, `assets`, `user`)
-  are **not installed**. Do not migrate them onto the Trainer DB.
+  were **deleted** from this repo. Do not restore or migrate them onto the Trainer DB.
 
 ## API
 

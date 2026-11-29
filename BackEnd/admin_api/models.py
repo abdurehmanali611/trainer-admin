@@ -122,7 +122,7 @@ class Session(models.Model):
 class PricingPlan(models.Model):
     id = models.BigAutoField(primary_key=True)
     setup_fee_etb = models.DecimalField(max_digits=12, decimal_places=2, default=15000)
-    quarterly_fee_etb = models.DecimalField(max_digits=12, decimal_places=2, default=5000)
+    yearly_fee_etb = models.DecimalField(max_digits=12, decimal_places=2, default=20000)
     description = models.CharField(max_length=255, blank=True)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(default=timezone.now)
@@ -134,7 +134,7 @@ class PricingPlan(models.Model):
         ordering = ["-is_active", "-updated_at"]
 
     def __str__(self) -> str:
-        return f"Plan {self.setup_fee_etb} / {self.quarterly_fee_etb}"
+        return f"Plan {self.setup_fee_etb} / {self.yearly_fee_etb}"
 
 
 class SalesAgent(models.Model):
@@ -162,7 +162,7 @@ class TrainerBilling(models.Model):
         SalesAgent, null=True, blank=True, on_delete=models.SET_NULL, related_name="trainers"
     )
     setup_fee_etb = models.DecimalField(max_digits=12, decimal_places=2, default=15000)
-    quarterly_fee_etb = models.DecimalField(max_digits=12, decimal_places=2, default=5000)
+    yearly_fee_etb = models.DecimalField(max_digits=12, decimal_places=2, default=20000)
     setup_fee_paid = models.BooleanField(default=False)
     setup_channel = models.CharField(max_length=64, blank=True)
     setup_transaction_ref = models.CharField(max_length=120, blank=True)
@@ -170,7 +170,7 @@ class TrainerBilling(models.Model):
     setup_approved_at = models.DateTimeField(null=True, blank=True)
     free_trial_ends_at = models.DateField(null=True, blank=True)
     paid_until = models.DateField(null=True, blank=True)
-    paid_quarters_count = models.PositiveIntegerField(default=0)
+    paid_years_count = models.PositiveIntegerField(default=0)
     billing_hold = models.BooleanField(default=False)
     is_illustration = models.BooleanField(default=False)
     billing_notes = models.TextField(blank=True)
