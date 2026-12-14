@@ -82,7 +82,7 @@ DATABASES = {
         "HOST": _db_host,
         "PORT": config("DB_PORT", default="3306"),
         "OPTIONS": _db_options,
-        "CONN_MAX_AGE": config("DB_CONN_MAX_AGE", cast=int, default=0),
+        "CONN_MAX_AGE": config("DB_CONN_MAX_AGE", cast=int, default=60),
     }
 }
 
