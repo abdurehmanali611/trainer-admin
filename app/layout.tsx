@@ -49,6 +49,7 @@ export default function RootLayout({
           />
         </ThemeProvider>
       </body>
+      <script defer src="https://fitpilot-analytics.apxcore.io/script.js" data-website-id="6c9099b3-757d-43e4-85cb-ef04d8585433"></script>
     </html>
   );
 }
